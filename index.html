@@ -1892,7 +1892,7 @@ ui.nextPool.addEventListener('click', () => gotoPool(G.poolIdx + 1));
 
 // ---------------- main loop ----------------
 const clock = new THREE.Clock();
-let fpsAcc = 0, fpsN = 0, fps = 60, fpsLog = [];
+let fpsAcc = 0, fpsN = 0, fps = 60, fpsLog = [], simAcc = 0, simN = 0, simRate = 60, fpsWall = performance.now();
 if (DEBUG) ui.fpsMeter.classList.remove('hidden');
 
 function projectToScreen(v) {
@@ -1906,8 +1906,9 @@ function animate() {
   const t = clock.elapsedTime;
 
   // fps meter
-  fpsAcc += dt; fpsN++;
-  if (fpsAcc >= 0.5) { fps = fpsN / fpsAcc; fpsLog.push(fps); if (fpsLog.length > 240) fpsLog.shift(); fpsAcc = 0; fpsN = 0; if (DEBUG) ui.fpsMeter.textContent = fps.toFixed(0) + ' fps'; }
+  simAcc += dt; simN++;
+  const wallNow = performance.now(), wall = (wallNow - fpsWall) / 1000;
+  if (wall >= 0.5) { fps = simN / wall; simRate = simN / simAcc; fpsLog.push(fps); if (fpsLog.length > 240) fpsLog.shift(); simAcc = 0; simN = 0; fpsWall = wallNow; if (DEBUG) ui.fpsMeter.textContent = fps.toFixed(0) + ' fps'; }
 
   // camera idle sway
   camera.position.x = CAM_BASE.x + Math.sin(t * 0.16) * 0.35;
@@ -1993,7 +1994,8 @@ animate();
 // ---------------- QA hooks ----------------
 window.__game = {
   G, DATA, scene, camera, renderer, THREE,
-  get fps() { return fps; },
+  get fps() { return fps; },            // real frames per wall-clock second
+  get simRate() { return simRate; },    // frames per accumulated clamped dt: saturates at 1/0.05
   get fpsLog() { return fpsLog; },
   fishCount: () => fish.fishes.length,
   castAtCenter: () => {
