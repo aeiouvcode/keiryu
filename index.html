@@ -43,13 +43,13 @@ body { font-family: "Zen Old Mincho", "Hiragino Mincho ProN", serif; color: var(
   display: flex; align-items: baseline; gap: 9px; white-space: nowrap;
 }
 .pool-jp { font-family: "Yuji Syuku", serif; font-size: 22px; color: var(--ink); }
-.pool-en { font-size: 11px; letter-spacing: .12em; color: var(--ink-soft); text-transform: uppercase; }
+.pool-en { font-size: 13px; letter-spacing: .12em; color: var(--ink-soft); text-transform: uppercase; }
 .hud-right { display: flex; gap: 10px; align-items: center; pointer-events: auto; }
 .catch-count {
   background: rgba(244,239,227,.9); border: 1px solid rgba(29,43,42,.35); border-radius: 3px;
   padding: 6px 12px; font-size: 18px;
 }
-.catch-count small { font-size: 11px; margin-left: 2px; color: var(--ink-soft); }
+.catch-count small { font-size: 13px; margin-left: 2px; color: var(--ink-soft); }
 .ink-btn {
   font-family: "Yuji Syuku", serif;
   background: var(--ink); color: var(--paper);
@@ -67,9 +67,10 @@ body { font-family: "Zen Old Mincho", "Hiragino Mincho ProN", serif; color: var(
 }
 .pool-arrow {
   pointer-events: auto;
-  width: 40px; height: 56px; font-size: 30px; line-height: 1;
-  background: rgba(244,239,227,.75); color: var(--ink);
-  border: 1px solid rgba(29,43,42,.3); border-radius: 4px; cursor: pointer;
+  width: 44px; height: 56px; font-size: 30px; line-height: 1;
+  font-family: system-ui, -apple-system, sans-serif; font-weight: 700;
+  background: #f4efe3; color: var(--ink);
+  border: 1px solid rgba(29,43,42,.45); border-radius: 4px; cursor: pointer;
 }
 .pool-arrow:disabled { opacity: .25; pointer-events: none; }
 
@@ -117,12 +118,12 @@ body { font-family: "Zen Old Mincho", "Hiragino Mincho ProN", serif; color: var(
 #hint {
   position: fixed; z-index: 8; left: 50%; bottom: calc(26px + env(safe-area-inset-bottom));
   transform: translateX(-50%);
-  color: rgba(240,234,216,.92); font-size: 14px; letter-spacing: .18em;
-  text-shadow: 0 1px 6px rgba(0,0,0,.8);
+  color: #f4efe3; font-size: 15px; letter-spacing: .18em;
+  background: rgba(14,26,24,.82); padding: 7px 15px 6px; border-radius: 999px;
   animation: hintBreath 2.6s ease-in-out infinite;
   pointer-events: none; white-space: nowrap;
 }
-@keyframes hintBreath { 0%,100% { opacity: .55; } 50% { opacity: 1; } }
+@keyframes hintBreath { 0%,100% { opacity: .88; } 50% { opacity: 1; } }
 
 /* ---------- washi cards ---------- */
 #catchCard, #journal, #poolFade {
@@ -156,7 +157,7 @@ body { font-family: "Zen Old Mincho", "Hiragino Mincho ProN", serif; color: var(
 .fish-name-en { font-size: 13px; letter-spacing: .24em; text-transform: uppercase; color: var(--ink-soft); margin-top: 2px; }
 .fish-size { font-size: 34px; margin-top: 8px; }
 .fish-size small { font-size: 15px; color: var(--ink-soft); }
-.fish-desc { font-size: 12.5px; line-height: 1.55; color: var(--ink-soft); margin-top: 10px; }
+.fish-desc { font-size: 13px; line-height: 1.55; color: var(--ink-soft); margin-top: 10px; }
 .record-stamp {
   position: absolute; right: 14px; top: 40px;
   font-family: "Yuji Syuku", serif; font-size: 17px; color: var(--aka);
@@ -172,8 +173,8 @@ body { font-family: "Zen Old Mincho", "Hiragino Mincho ProN", serif; color: var(
   background: rgba(255,255,255,.28);
 }
 .journal-entry .jp { font-family: "Yuji Syuku", serif; font-size: 21px; }
-.journal-entry .en { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); }
-.journal-entry .rec { font-size: 12px; margin-top: 5px; color: var(--matsu); }
+.journal-entry .en { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); }
+.journal-entry .rec { font-size: 13px; margin-top: 5px; color: var(--matsu); }
 .journal-entry.uncaught { opacity: .45; }
 .journal-entry.uncaught .jp { filter: blur(0px); color: transparent; text-shadow: 0 0 9px rgba(29,43,42,.65); }
 .journal-entry.uncaught .rec { color: var(--ink-soft); }
@@ -194,10 +195,11 @@ body { font-family: "Zen Old Mincho", "Hiragino Mincho ProN", serif; color: var(
 .title-inner { text-align: center; color: var(--paper); }
 .title-jp { font-family: "Yuji Syuku", serif; font-size: 110px; line-height: 1; text-shadow: 0 6px 30px rgba(0,0,0,.5); }
 .title-en { font-size: 20px; letter-spacing: .5em; margin-top: 14px; }
-.title-sub { font-size: 12px; letter-spacing: .28em; color: rgba(240,234,216,.6); margin-top: 8px; text-transform: uppercase; }
+.title-sub { font-size: 13px; letter-spacing: .26em; color: rgba(240,234,216,.8); margin-top: 8px; text-transform: uppercase; }
 .title-hint { margin-top: 54px; font-size: 13px; letter-spacing: .25em; color: rgba(240,234,216,.85); animation: hintBreath 2.2s ease-in-out infinite; }
 #titleScreen.gone { opacity: 0; pointer-events: none; }
 
+#mark { position: fixed; z-index: 8; left: 14px; bottom: calc(26px + env(safe-area-inset-bottom)); font-size: 13px; font-weight: 500; letter-spacing: .3em; color: #f4efe3; background: rgba(14,26,24,.82); padding: 7px 13px 6px; border-radius: 999px; pointer-events: none; }
 #fpsMeter {
   position: fixed; left: 8px; bottom: 8px; z-index: 50;
   font: 11px monospace; color: #9fe8c8; background: rgba(0,0,0,.55);
@@ -289,6 +291,7 @@ body { font-family: "Zen Old Mincho", "Hiragino Mincho ProN", serif; color: var(
   </div>
 </div>
 
+<div id="mark" aria-hidden="true">KEIRYU</div>
 <div id="fpsMeter" class="hidden"></div>
 <script type="application/json" id="species-data">
 {
