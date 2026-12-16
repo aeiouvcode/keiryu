@@ -110,8 +110,9 @@ body { font-family: "Zen Old Mincho", "Hiragino Mincho ProN", serif; color: var(
   transition: stroke .12s;
 }
 #fightLabel {
-  margin-top: 6px; font-size: 14px; letter-spacing: .22em; color: #f0ead8;
-  text-shadow: 0 1px 4px rgba(0,0,0,.7);
+  margin-top: 6px; font-size: 15px; letter-spacing: .22em; color: #f4efe3;
+  background: rgba(14,26,24,.82); padding: 6px 12px 5px; border-radius: 999px;
+  display: inline-block;
 }
 
 /* ---------- hint ---------- */
@@ -199,7 +200,7 @@ body { font-family: "Zen Old Mincho", "Hiragino Mincho ProN", serif; color: var(
 .title-hint { margin-top: 54px; font-size: 13px; letter-spacing: .25em; color: rgba(240,234,216,.85); animation: hintBreath 2.2s ease-in-out infinite; }
 #titleScreen.gone { opacity: 0; pointer-events: none; }
 
-#mark { position: fixed; z-index: 8; left: 14px; bottom: calc(26px + env(safe-area-inset-bottom)); font-size: 13px; font-weight: 500; letter-spacing: .3em; color: #f4efe3; background: rgba(14,26,24,.82); padding: 7px 13px 6px; border-radius: 999px; pointer-events: none; }
+#mark { position: fixed; z-index: 8; left: 14px; bottom: calc(70px + env(safe-area-inset-bottom)); font-size: 13px; font-weight: 500; letter-spacing: .3em; color: #f4efe3; background: rgba(14,26,24,.82); padding: 7px 13px 6px; border-radius: 999px; pointer-events: none; }
 #fpsMeter {
   position: fixed; left: 8px; bottom: 8px; z-index: 50;
   font: 11px monospace; color: #9fe8c8; background: rgba(0,0,0,.55);
