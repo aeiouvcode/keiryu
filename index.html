@@ -1573,7 +1573,7 @@ class UI {
     // tension ring colour: green in zone, amber high, red near break
     const col = tension > 0.92 ? '#c22f1f' : tension > 0.8 ? '#d98a2b' : tension >= 0.35 ? '#7fbe8c' : '#e8e2cf';
     this.ringTension.style.stroke = col;
-    this.fightLabel.textContent = tension > 0.92 ? 'TOO TIGHT - RELEASE!' : 'HOLD TO REEL';
+    this.fightLabel.textContent = tension > 0.92 ? 'TOO TIGHT - RELEASE!' : tension > 0.8 ? 'EASE OFF' : tension >= 0.35 ? 'TIRING THE FISH' : 'SLACK - KEEP HOLDING';
   }
 
   showCatchCard(species, sizeCm, isRecord, onClose) {
@@ -1650,10 +1650,10 @@ const G = {
 };
 try {
   const saved = JSON.parse(localStorage.getItem('keiryu_save') || 'null');
-  if (saved) { G.catches = saved.catches || 0; G.journal = saved.journal || {}; G.poolIdx = saved.poolIdx || 0; }
+  if (saved) { G.catches = saved.catches || 0; G.journal = saved.journal || {}; G.poolIdx = saved.poolIdx || 0; G.taughtFight = !!saved.taughtFight; }
 } catch (e) { /* fresh start */ }
 function save() {
-  try { localStorage.setItem('keiryu_save', JSON.stringify({ catches: G.catches, journal: G.journal, poolIdx: G.poolIdx })); } catch (e) {}
+  try { localStorage.setItem('keiryu_save', JSON.stringify({ catches: G.catches, journal: G.journal, poolIdx: G.poolIdx, taughtFight: !!G.taughtFight })); } catch (e) {}
 }
 
 // ---------------- three setup ----------------
@@ -1820,7 +1820,8 @@ function strike() {
   G.fightTime = G.fightMax;
   G.overTight = 0;
   tackle.splashAt(f.pos, 0.8);
-  ui.setHint(null);
+  if (!G.taughtFight) { G.taughtFight = true; save(); ui.setHint('Keep it green to tire the fish'); }
+  else ui.setHint(null);
 }
 
 function endFight(caught) {
