@@ -187,6 +187,7 @@ body { font-family: "Zen Old Mincho", "Hiragino Mincho ProN", serif; color: var(
 #poolFade .fade-blurb { font-size: 13px; color: rgba(240,234,216,.65); margin-top: 18px; max-width: 300px; text-align: center; line-height: 1.7; }
 
 /* ---------- title ---------- */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 #titleScreen {
   position: fixed; inset: 0; z-index: 40;
   display: flex; align-items: center; justify-content: center;
@@ -213,7 +214,9 @@ body { font-family: "Zen Old Mincho", "Hiragino Mincho ProN", serif; color: var(
 </script>
 </head>
 <body>
-<canvas id="scene"></canvas>
+<canvas id="scene" role="img" aria-label="Keiryu: a mountain-stream fishing game in 3D - clear pools, a cast line, trout and char."></canvas>
+
+<p class="sr-only">Keiryu is a fishing game played by touch: tap the water to cast, tap when the float goes under to strike, and hold to reel. It binds no keyboard controls, so it cannot be played with a keyboard.</p>
 
 <!-- washi vignette -->
 <div id="vignette"></div>
